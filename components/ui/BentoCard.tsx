@@ -22,7 +22,7 @@ export const BentoCard: React.FC<BentoCardProps> = ({
 		whileInView={{ opacity: 1, y: 0 }}
 		viewport={{ once: true, margin: "-40px" }}
 		transition={{ duration: 0.4, delay, ease: "easeOut" }}
-		className={`group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-zinc-900/70 p-5 md:rounded-3xl md:p-6 transition-colors duration-300 hover:border-accent/40 ${className}`}
+		className={`group relative overflow-hidden rounded-2xl border border-line bg-card p-5 md:rounded-3xl md:p-6 transition-colors duration-300 hover:border-accent/40 ${className}`}
 	>
 		{children}
 	</motion.section>
@@ -35,7 +35,7 @@ interface CardLabelProps {
 
 // Подпись карточки: иконка + заголовок капсом
 export const CardLabel: React.FC<CardLabelProps> = ({ icon: Icon, children }) => (
-	<h2 className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400">
+	<h2 className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-muted">
 		<Icon size={14} className="text-accent" aria-hidden />
 		{children}
 	</h2>
@@ -43,7 +43,7 @@ export const CardLabel: React.FC<CardLabelProps> = ({ icon: Icon, children }) =>
 
 // Тег технологии
 export const Chip: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-	<span className="rounded-full border border-white/[0.08] bg-white/[0.04] px-3 py-1 text-xs font-medium text-zinc-300">
+	<span className="rounded-full border border-line bg-soft px-3 py-1 text-xs font-medium text-body">
 		{children}
 	</span>
 );

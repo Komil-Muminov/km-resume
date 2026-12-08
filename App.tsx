@@ -7,9 +7,9 @@ import { PROFILE } from "./config/profile";
 const App: React.FC = () => (
 	// reducedMotion="user" — анимации отключаются при системной настройке «меньше движения»
 	<MotionConfig reducedMotion="user">
-		<div className="min-h-screen w-full bg-zinc-950 text-zinc-100 antialiased selection:bg-accent selection:text-white">
+		<div className="min-h-screen w-full bg-page text-fg antialiased transition-colors selection:bg-accent selection:text-white">
 			<BentoGrid />
-			<footer className="mx-auto max-w-6xl px-4 pb-24 text-center text-sm text-zinc-600 md:pb-10">
+			<footer className="mx-auto max-w-6xl px-4 pb-24 text-center text-sm text-subtle md:pb-10">
 				© {new Date().getFullYear()} {PROFILE.name}
 			</footer>
 			<ChatWidget />

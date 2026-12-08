@@ -9,6 +9,24 @@
 			content="Комил Муминов — Frontend-разработчик (React, Next.js, TypeScript). Опыт 3+ года."
 		/>
 		<meta name="theme-color" content="#09090b" />
+		<!-- Тема ставится до рендера, чтобы не было вспышки: сохранённая или системная -->
+		<script>
+			(function () {
+				try {
+					var saved = localStorage.getItem("theme");
+					var theme =
+						saved === "light" || saved === "dark"
+							? saved
+							: matchMedia("(prefers-color-scheme: dark)").matches
+								? "dark"
+								: "light";
+					if (theme === "dark") document.documentElement.classList.add("dark");
+					else document.querySelector('meta[name="theme-color"]').setAttribute("content", "#f4f4f5");
+				} catch (e) {
+					document.documentElement.classList.add("dark");
+				}
+			})();
+		</script>
 		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
 		<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />

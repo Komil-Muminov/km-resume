@@ -12,13 +12,13 @@ export const ExperienceCard: React.FC = () => (
 		{EXPERIENCE.map((job) => (
 			<article key={job.company}>
 				<div className="flex flex-wrap items-baseline justify-between gap-2">
-					<h3 className="text-xl font-semibold text-white">{job.company}</h3>
-					<span className="text-sm text-zinc-500">{job.period}</span>
+					<h3 className="text-xl font-semibold text-fg">{job.company}</h3>
+					<span className="text-sm text-subtle">{job.period}</span>
 				</div>
 				<p className="mt-1 text-accent">{job.role}</p>
 				<ul className="mt-5 space-y-3">
 					{job.points.map((point) => (
-						<li key={point} className="flex gap-3 text-sm leading-relaxed text-zinc-300">
+						<li key={point} className="flex gap-3 text-sm leading-relaxed text-body">
 							<span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden />
 							{point}
 						</li>
@@ -36,7 +36,7 @@ export const StackCard: React.FC = () => (
 		<div className="space-y-5">
 			{SKILLS.map((group) => (
 				<div key={group.name}>
-					<p className="mb-2 text-xs text-zinc-500">{group.name}</p>
+					<p className="mb-2 text-xs text-subtle">{group.name}</p>
 					<div className="flex flex-wrap gap-2">
 						{group.skills.map((skill) => (
 							<Chip key={skill}>{skill}</Chip>
@@ -74,14 +74,14 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 						target="_blank"
 						rel="noopener noreferrer"
 						aria-label={`Открыть ${project.title}`}
-						className="rounded-full p-1 text-zinc-400 transition-colors hover:text-accent"
+						className="rounded-full p-1 text-muted transition-colors hover:text-accent"
 					>
 						<ArrowUpRight size={18} />
 					</a>
 				)}
 			</div>
-			<h3 className="text-lg font-semibold text-white">{project.title}</h3>
-			<p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-400">{project.description}</p>
+			<h3 className="text-lg font-semibold text-fg">{project.title}</h3>
+			<p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{project.description}</p>
 			<div className="mt-4 flex flex-wrap gap-2">
 				{project.tech.map((tech) => (
 					<Chip key={tech}>{tech}</Chip>
