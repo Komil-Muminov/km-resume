@@ -31,6 +31,7 @@ export const BentoGrid: React.FC = () => (
 			<ProjectCard
 				key={project.id}
 				project={project}
+				id={idx === 0 ? "projects" : undefined}
 				icon={PROJECT_ICONS[idx]}
 				delay={idx * 0.05}
 				className={PROJECT_SPANS[idx] ?? ""}

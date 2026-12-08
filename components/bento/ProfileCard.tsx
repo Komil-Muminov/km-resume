@@ -1,7 +1,6 @@
 import React from "react";
 import { ArrowUpRight, Download } from "lucide-react";
 import { BentoCard } from "../ui/BentoCard";
-import { ThemeToggle } from "../ui/ThemeToggle";
 import { PROFILE } from "../../config/profile";
 
 // Главная карточка: кто я, чем занимаюсь, основные действия
@@ -19,9 +18,6 @@ export const ProfileCard: React.FC = () => (
 				<span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden />
 				{PROFILE.status}
 			</span>
-			<div className="ml-auto">
-				<ThemeToggle />
-			</div>
 		</div>
 
 		<div>

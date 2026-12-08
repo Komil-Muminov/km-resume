@@ -7,7 +7,7 @@ import { Project } from "../../types";
 
 // Опыт работы
 export const ExperienceCard: React.FC = () => (
-	<BentoCard className="md:col-span-2 lg:row-span-2">
+	<BentoCard id="experience" className="md:col-span-2 lg:row-span-2">
 		<CardLabel icon={Briefcase}>Опыт работы</CardLabel>
 		{EXPERIENCE.map((job) => (
 			<article key={job.company}>
@@ -50,6 +50,7 @@ export const StackCard: React.FC = () => (
 
 interface ProjectCardProps {
 	project: Project;
+	id?: string;
 	icon?: LucideIcon;
 	className?: string;
 	delay?: number;
@@ -58,11 +59,12 @@ interface ProjectCardProps {
 // Карточка проекта: иконка, описание, стек и ссылка (если есть)
 export const ProjectCard: React.FC<ProjectCardProps> = ({
 	project,
+	id,
 	icon: Icon = FolderGit2,
 	className = "",
 	delay,
 }) => (
-	<BentoCard delay={delay} className={`flex flex-col ${className}`}>
+	<BentoCard id={id} delay={delay} className={`flex flex-col ${className}`}>
 		<div className="flex flex-1 flex-col">
 			<div className="mb-4 flex items-start justify-between gap-3">
 				<span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 text-accent">
