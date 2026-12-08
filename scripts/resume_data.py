@@ -19,7 +19,7 @@ RESUME = {
     "experience": [{
         "role": "Frontend-разработчик",
         "place": "ГУП ЦФИТ",
-        "period": "Ноябрь 2024 — Ноябрь 2026",
+        "period": "Июль 2023 — Ноябрь 2026",
         "points": [
             "Разработка веб-интерфейсов для госпроектов на React, Next.js и TypeScript.",
             "Формы, таблицы и отчёты с данными из SQL-баз (MS SQL Server, PostgreSQL).",
