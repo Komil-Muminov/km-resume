@@ -98,6 +98,14 @@ export const Hero: React.FC = () => {
 							>
 								Мои работы
 							</a>
+							{/* Резюме лежит в public, генерится scripts/generate_resume.py */}
+							<a
+								href="/resume.pdf"
+								download="Komil_Muminov_Resume.pdf"
+								className="px-8 py-3.5 bg-white/5 hover:bg-white/10 border border-emerald-400/30 text-emerald-400 font-semibold rounded-lg backdrop-blur-sm transition-all flex items-center justify-center"
+							>
+								Скачать резюме
+							</a>
 						</div>
 					</motion.div>
 				</div>

@@ -32,7 +32,7 @@ export const Contact: React.FC = () => {
 									<Phone size={20} />
 								</div>
 								<div>
-									<p className="text-sm text-slate-400">Телефон / Telegram</p>
+									<p className="text-sm text-slate-400">Телефон</p>
 									<p className="text-white font-medium">+992 90 001 9116</p>
 								</div>
 							</div>
