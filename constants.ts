@@ -53,7 +53,6 @@ export const PROJECTS: Project[] = [
 		description:
 			"Современная логистическая платформа для управления грузоперевозками. Интуитивный интерфейс и быстрая работа.",
 		tech: ["React", "Next.js", "Tailwind CSS"],
-		image: `${"/truck.webp"}`,
 	},
 	{
 		id: 2,
@@ -61,7 +60,6 @@ export const PROJECTS: Project[] = [
 		description:
 			"Веб-интерфейсы для ГУП ЦФИТ: формы, таблицы и отчёты с данными из MS SQL Server.",
 		tech: ["React", "TypeScript", "MS SQL"],
-		image: `${"/builder.jpg"}`,
 	},
 	{
 		id: 3,
@@ -69,6 +67,5 @@ export const PROJECTS: Project[] = [
 		description:
 			"Адаптивная панель управления для товаров и заказов с визуализацией данных.",
 		tech: ["Next.js", "Tailwind", "React Query"],
-		image: "/dashboard.jpg",
 	},
 ];

@@ -1,4 +1,5 @@
 import React from "react";
+import { Landmark, LayoutDashboard, Truck } from "lucide-react";
 import { ProfileCard } from "./bento/ProfileCard";
 import {
 	BrandCard,
@@ -12,10 +13,12 @@ import { PROJECTS } from "../constants";
 
 // Ширина карточек проектов: первый (флагман) шире остальных
 const PROJECT_SPANS = ["md:col-span-2", "", ""];
+// Иконки проектов по порядку: логистика, госпроекты, дашборд
+const PROJECT_ICONS = [Truck, Landmark, LayoutDashboard];
 
 // Раскладка bento: 1 колонка на мобилке, 2 на планшете, 4 на десктопе
 export const BentoGrid: React.FC = () => (
-	<main className="mx-auto grid w-full max-w-6xl auto-rows-[minmax(170px,auto)] grid-cols-1 gap-4 px-4 py-8 md:grid-cols-2 md:py-12 lg:grid-cols-4">
+	<main className="mx-auto grid w-full max-w-6xl auto-rows-[minmax(150px,auto)] grid-cols-1 gap-3 px-3 py-6 md:gap-4 md:px-4 md:grid-cols-2 md:py-12 lg:grid-cols-4">
 		<ProfileCard />
 		<BrandCard />
 		<StatCard />
@@ -28,6 +31,7 @@ export const BentoGrid: React.FC = () => (
 			<ProjectCard
 				key={project.id}
 				project={project}
+				icon={PROJECT_ICONS[idx]}
 				delay={idx * 0.05}
 				className={PROJECT_SPANS[idx] ?? ""}
 			/>

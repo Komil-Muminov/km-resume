@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowUpRight, Briefcase, Code2 } from "lucide-react";
+import { ArrowUpRight, Briefcase, Code2, FolderGit2, type LucideIcon } from "lucide-react";
 import { BentoCard, CardLabel, Chip } from "../ui/BentoCard";
 import { EXPERIENCE } from "../../config/profile";
 import { SKILLS } from "../../constants";
@@ -50,26 +50,24 @@ export const StackCard: React.FC = () => (
 
 interface ProjectCardProps {
 	project: Project;
+	icon?: LucideIcon;
 	className?: string;
 	delay?: number;
 }
 
-// Карточка проекта: превью, описание, стек и ссылка (если есть)
-export const ProjectCard: React.FC<ProjectCardProps> = ({ project, className = "", delay }) => (
-	<BentoCard delay={delay} className={`flex flex-col !p-0 ${className}`}>
-		{project.image && (
-			<div className="h-40 overflow-hidden">
-				<img
-					src={project.image}
-					alt={project.title}
-					loading="lazy"
-					className="h-full w-full object-cover opacity-80 transition-transform duration-500 group-hover:scale-105"
-				/>
-			</div>
-		)}
-		<div className="flex flex-1 flex-col p-6">
-			<div className="flex items-start justify-between gap-3">
-				<h3 className="text-lg font-semibold text-white">{project.title}</h3>
+// Карточка проекта: иконка, описание, стек и ссылка (если есть)
+export const ProjectCard: React.FC<ProjectCardProps> = ({
+	project,
+	icon: Icon = FolderGit2,
+	className = "",
+	delay,
+}) => (
+	<BentoCard delay={delay} className={`flex flex-col ${className}`}>
+		<div className="flex flex-1 flex-col">
+			<div className="mb-4 flex items-start justify-between gap-3">
+				<span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 text-accent">
+					<Icon size={20} aria-hidden />
+				</span>
 				{project.link && (
 					<a
 						href={project.link}
@@ -82,6 +80,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, className = "
 					</a>
 				)}
 			</div>
+			<h3 className="text-lg font-semibold text-white">{project.title}</h3>
 			<p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-400">{project.description}</p>
 			<div className="mt-4 flex flex-wrap gap-2">
 				{project.tech.map((tech) => (

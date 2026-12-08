@@ -9,7 +9,7 @@ const App: React.FC = () => (
 	<MotionConfig reducedMotion="user">
 		<div className="min-h-screen w-full bg-zinc-950 text-zinc-100 antialiased selection:bg-accent selection:text-white">
 			<BentoGrid />
-			<footer className="mx-auto max-w-6xl px-4 pb-10 text-center text-sm text-zinc-600">
+			<footer className="mx-auto max-w-6xl px-4 pb-24 text-center text-sm text-zinc-600 md:pb-10">
 				© {new Date().getFullYear()} {PROFILE.name}
 			</footer>
 			<ChatWidget />

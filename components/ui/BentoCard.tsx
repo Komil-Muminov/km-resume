@@ -22,7 +22,7 @@ export const BentoCard: React.FC<BentoCardProps> = ({
 		whileInView={{ opacity: 1, y: 0 }}
 		viewport={{ once: true, margin: "-40px" }}
 		transition={{ duration: 0.4, delay, ease: "easeOut" }}
-		className={`group relative overflow-hidden rounded-3xl border border-white/[0.08] bg-zinc-900/70 p-6 transition-colors duration-300 hover:border-accent/40 ${className}`}
+		className={`group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-zinc-900/70 p-5 md:rounded-3xl md:p-6 transition-colors duration-300 hover:border-accent/40 ${className}`}
 	>
 		{children}
 	</motion.section>
