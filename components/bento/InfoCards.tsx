@@ -63,11 +63,15 @@ export const EducationCard: React.FC = () => (
 export const LanguagesCard: React.FC = () => (
 	<BentoCard delay={0.05} className="md:col-span-2">
 		<CardLabel icon={Languages}>Языки</CardLabel>
-		<ul className="grid grid-cols-3 gap-3">
+		{/* Мобилка: строки «язык — уровень»; с sm: три плитки в ряд */}
+		<ul className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-3">
 			{LANGUAGES.map((lang) => (
-				<li key={lang.name} className="rounded-2xl bg-soft p-4">
-					<p className="text-xs text-subtle">{lang.name}</p>
-					<p className="mt-1 font-semibold text-fg">{lang.level}</p>
+				<li
+					key={lang.name}
+					className="flex min-w-0 items-center justify-between gap-3 rounded-xl bg-soft px-4 py-3 sm:block sm:rounded-2xl sm:p-4"
+				>
+					<p className="truncate text-sm text-muted sm:text-xs sm:text-subtle">{lang.name}</p>
+					<p className="shrink-0 font-semibold text-fg sm:mt-1 sm:truncate">{lang.level}</p>
 				</li>
 			))}
 		</ul>
