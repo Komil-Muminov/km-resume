@@ -6,19 +6,10 @@ import { PROFILE } from "../../config/profile";
 // Главная карточка: кто я, чем занимаюсь, основные действия
 export const ProfileCard: React.FC = () => (
 	<BentoCard className="flex flex-col justify-between gap-8 md:col-span-2 lg:row-span-2 lg:p-8">
-		<div className="flex items-center gap-4">
-			<img
-				src={PROFILE.avatar}
-				alt={PROFILE.name}
-				width={56}
-				height={56}
-				className="h-14 w-14 rounded-2xl object-cover"
-			/>
-			<span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300">
-				<span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden />
-				{PROFILE.status}
-			</span>
-		</div>
+		<span className="inline-flex items-center gap-2 self-start rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300">
+			<span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden />
+			{PROFILE.status}
+		</span>
 
 		<div>
 			<h1 className="text-4xl font-bold tracking-tight text-fg md:text-5xl">

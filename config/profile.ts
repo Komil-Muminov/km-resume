@@ -13,7 +13,6 @@ export const PROFILE = {
 	experienceYears: "3+",
 	resumeUrl: "/resume.pdf",
 	resumeFileName: "Komil_Muminov_Resume.pdf",
-	avatar: "/km.jpg",
 } as const;
 
 export const EXPERIENCE: Experience[] = [

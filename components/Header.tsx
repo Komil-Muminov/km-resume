@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { Download } from "lucide-react";
 import { ThemeToggle } from "./ui/ThemeToggle";
 import { PROFILE } from "../config/profile";
@@ -11,58 +11,46 @@ const NAV_LINKS = [
 	{ label: "Контакты", href: "#contact" },
 ];
 
-// Липкий хедер: логотип, навигация (десктоп), тема и резюме
-export const Header: React.FC = () => {
-	const [scrolled, setScrolled] = useState(false);
+// Плавающий хедер-капсула: логотип, навигация (десктоп), тема и резюме
+export const Header: React.FC = () => (
+	<header className="sticky top-3 z-40 px-3 md:top-4 md:px-4">
+		<div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 rounded-2xl border border-line bg-card/95 pl-5 pr-2 shadow-sm shadow-black/5">
+			<a
+				href="#top"
+				aria-label="На главную"
+				className="text-lg font-bold tracking-tight text-fg"
+			>
+				KM<span className="text-accent">.</span>
+			</a>
 
-	useEffect(() => {
-		const onScroll = () => setScrolled(window.scrollY > 8);
-		onScroll();
-		window.addEventListener("scroll", onScroll, { passive: true });
-		return () => window.removeEventListener("scroll", onScroll);
-	}, []);
+			<nav aria-label="Разделы" className="hidden md:block">
+				<ul className="flex items-center gap-1">
+					{NAV_LINKS.map((link) => (
+						<li key={link.href}>
+							<a
+								href={link.href}
+								className="rounded-lg px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-fg"
+							>
+								{link.label}
+							</a>
+						</li>
+					))}
+				</ul>
+			</nav>
 
-	return (
-		<header
-			className={`sticky top-0 z-40 border-b transition-colors duration-200 ${
-				scrolled ? "border-line bg-page/95" : "border-transparent bg-page"
-			}`}
-		>
-			<div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-3 md:px-4">
-				<a href="#top" className="flex items-center gap-3" aria-label="На главную">
-					<span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent text-sm font-bold tracking-tight text-white">
-						KM
-					</span>
-					<span className="hidden text-sm font-semibold text-fg sm:block">{PROFILE.name}</span>
+			<div className="flex items-center gap-1.5">
+				<ThemeToggle />
+				<a
+					href={PROFILE.resumeUrl}
+					download={PROFILE.resumeFileName}
+					aria-label="Скачать резюме"
+					title="Скачать резюме"
+					className="inline-flex h-10 items-center gap-2 rounded-xl bg-fg px-3 text-sm font-semibold text-page transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-4"
+				>
+					<Download size={16} aria-hidden />
+					<span className="hidden sm:inline">Резюме</span>
 				</a>
-
-				<nav aria-label="Разделы" className="ml-auto hidden md:block">
-					<ul className="flex items-center gap-1">
-						{NAV_LINKS.map((link) => (
-							<li key={link.href}>
-								<a
-									href={link.href}
-									className="rounded-lg px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-soft hover:text-fg"
-								>
-									{link.label}
-								</a>
-							</li>
-						))}
-					</ul>
-				</nav>
-
-				<div className="ml-auto flex items-center gap-2 md:ml-0">
-					<ThemeToggle />
-					<a
-						href={PROFILE.resumeUrl}
-						download={PROFILE.resumeFileName}
-						className="inline-flex h-10 items-center gap-2 rounded-xl bg-accent px-4 text-sm font-semibold text-white transition-colors hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-					>
-						<Download size={16} aria-hidden />
-						Резюме
-					</a>
-				</div>
 			</div>
-		</header>
-	);
-};
+		</div>
+	</header>
+);
