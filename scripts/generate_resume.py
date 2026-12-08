@@ -93,9 +93,10 @@ def sidebar() -> list:
                   Paragraph(" · ".join(items), S["side"]), Spacer(1, 4)]
 
     story.append(heading("Языки", "side_h"))
+    # Язык подписью, уровень строкой ниже — чтобы не было переносов
     for lang, level in RESUME["languages"]:
-        story.append(Paragraph(
-            f'{lang} <font color="#94a3b8">— {level}</font>', S["side"]))
+        story += [Paragraph(lang, S["side_muted"]), Paragraph(level[:1].upper() + level[1:], S["side"]),
+                  Spacer(1, 3)]
     return story
 
 
