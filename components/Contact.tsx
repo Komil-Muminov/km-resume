@@ -44,10 +44,10 @@ export const Contact: React.FC = () => {
 								<div>
 									<p className="text-sm text-slate-400">Email</p>
 									<a
-										href="mailto:itmuminoff@gmail.com"
+										href="mailto:kmuminov0104@gmail.com"
 										className="text-white font-medium hover:text-primary transition-colors"
 									>
-										itmuminoff@gmail.com
+										kmuminov0104@gmail.com
 									</a>
 								</div>
 							</div>

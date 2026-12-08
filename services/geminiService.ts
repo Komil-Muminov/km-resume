@@ -26,7 +26,7 @@ export const generateChatResponse = async (
 		if (!res.ok) {
 			const err = await res.text();
 			console.error("Server /api/generate error:", err);
-			return "Прошу прощения, сейчас я не могу подключиться к серверу. Пожалуйста, напишите Комилу напрямую: itmuminoff@gmail.com или +992 90 001 9116.";
+			return "Прошу прощения, сейчас я не могу подключиться к серверу. Пожалуйста, напишите Комилу напрямую: kmuminov0104@gmail.com или +992 90 001 9116.";
 		}
 
 		const data = await res.json();
@@ -43,7 +43,7 @@ export const generateChatResponse = async (
 		);
 	} catch (error) {
 		console.error("Network error while calling /api/generate:", error);
-		return "Прошу прощения, сейчас я не могу подключиться к серверу. Пожалуйста, напишите Комилу напрямую: itmuminoff@gmail.com или +992 90 001 9116.";
+		return "Прошу прощения, сейчас я не могу подключиться к серверу. Пожалуйста, напишите Комилу напрямую: kmuminov0104@gmail.com или +992 90 001 9116.";
 	}
 };
 

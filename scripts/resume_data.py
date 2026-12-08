@@ -5,10 +5,8 @@ RESUME = {
     "title": "Frontend-разработчик",
     "stack": "React · Next.js · TypeScript",
     "contacts": [
-        ("Телефон", "+992 90 001 9116"),
-        ("Email", "itmuminoff@gmail.com"),
+        ("Email", "kmuminov0104@gmail.com"),
         ("Город", "Душанбе, Таджикистан"),
-        ("Сайт", "km-resume.vercel.app"),
     ],
     "about": (
         "Frontend-разработчик с опытом более 3 лет, работал в ГУП ЦФИТ. Создаю быстрые и удобные "
