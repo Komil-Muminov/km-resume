@@ -9,12 +9,12 @@ export const RESUME_CONTEXT = `
 
 Обо мне: Frontend-разработчик с опытом более 2 лет. Работаю в госструктуре Таджикистана: разрабатываю веб-интерфейсы для госпроектов. Стек: React, Next.js, TypeScript, MS SQL Server.
 Образование: СКФУ (Пятигорск), Информационные системы и технологии (2015-2019).
-Языки: Таджикский (родной), Русский (свободный), Английский (B1).
+Языки: Таджикский (родной), Русский (свободный), Английский (элементарный).
 
 Навыки Frontend: React, Next.js, TypeScript, JavaScript (ES6+), HTML, CSS (Flexbox, Grid), Tailwind, SCSS, Bootstrap, Framer Motion, GSAP.
 Инструменты сборки: Vite.
 Навыки Backend: Основы Python, Node.js (Express).
-Базы данных: SQL, Microsoft SQL Server, MongoDB.
+Базы данных: SQL, PostgreSQL, Microsoft SQL Server, MongoDB.
 Инструменты: Git, Figma.
 
 Опыт работы:
@@ -49,7 +49,7 @@ export const SKILLS: SkillCategory[] = [
 	},
 	{
 		name: "Backend и БД",
-		skills: ["Node.js", "Python (Basic)", "SQL", "MongoDB", "MS SQL Server"],
+		skills: ["Node.js", "PostgreSQL", "MS SQL Server", "MongoDB", "Python (Basic)"],
 	},
 ];
 
@@ -78,5 +78,19 @@ export const PROJECTS: Project[] = [
 			"Адаптивная панель управления для товаров и заказов с визуализацией данных.",
 		tech: ["Next.js", "Tailwind", "React Query"],
 		image: "/dashboard.jpg",
+	},
+	{
+		id: 4,
+		title: "LalilaShop",
+		description:
+			"Интернет-магазин: каталог товаров, корзина и адаптивная вёрстка.",
+		tech: ["React", "TypeScript"],
+		link: "https://lalila.vercel.app/",
+	},
+	{
+		id: 5,
+		title: "TimeTracker",
+		description: "Трекер рабочего времени: учёт задач, таймеры и статистика.",
+		tech: ["React", "TypeScript"],
 	},
 ];

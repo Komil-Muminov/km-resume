@@ -36,11 +36,20 @@ export const Projects: React.FC = () => {
 						>
 							<div className="relative h-48 overflow-hidden">
 								<div className="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-60 z-10" />
-								<img
-									src={project.image}
-									alt={project.title}
-									className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
-								/>
+								{project.image ? (
+									<img
+										src={project.image}
+										alt={project.title}
+										className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+									/>
+								) : (
+									// Заглушка, если у проекта нет превью
+									<div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/40 via-indigo-500/30 to-secondary/40 transform group-hover:scale-110 transition-transform duration-500">
+										<span className="text-3xl font-black tracking-tight text-white/80">
+											{project.title}
+										</span>
+									</div>
+								)}
 							</div>
 							<div className="p-6">
 								<h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">

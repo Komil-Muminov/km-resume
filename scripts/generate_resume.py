@@ -2,72 +2,38 @@
 
 Запуск из корня репо: python3 scripts/generate_resume.py
 Зависимость: reportlab. Шрифт DejaVu Sans — для кириллицы.
+Макет: тёмный сайдбар слева (контакты, навыки, языки), справа основной блок.
 """
 from pathlib import Path
 
 from reportlab.lib.colors import HexColor
+from reportlab.lib.fonts import addMapping
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.lib.fonts import addMapping
-from reportlab.platypus import (Paragraph, SimpleDocTemplate, Spacer,
-                                Table, TableStyle)
+from reportlab.platypus import (BaseDocTemplate, Frame, FrameBreak, PageTemplate,
+                                Paragraph, Spacer)
+
+from resume_data import RESUME
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "resume.pdf"
 FONT_DIR = Path("/usr/share/fonts/truetype/dejavu")
 
+PAGE_W, PAGE_H = A4
+SIDEBAR_W = 66 * mm
+PAD = 9 * mm
+
+# Палитра в тон сайту
+NAVY = HexColor("#0f172a")
 ACCENT = HexColor("#3b82f6")
+ACCENT_SOFT = HexColor("#93c5fd")
 TEXT = HexColor("#1e293b")
 MUTED = HexColor("#64748b")
-
-# Данные резюме — единый источник для PDF
-RESUME = {
-    "name": "Комил Муминов",
-    "title": "Frontend-разработчик (React / Next.js)",
-    "contacts": "+992 90 001 9116 · itmuminoff@gmail.com · Душанбе, Таджикистан",
-    "about": (
-        "Frontend-разработчик с опытом более 2 лет. Разрабатываю веб-интерфейсы "
-        "на React, Next.js и TypeScript. Ценю чистый код, продуманный UX и "
-        "непрерывное обучение."
-    ),
-    "experience": [{
-        "role": "Frontend-разработчик",
-        "place": "Проектная деятельность",
-        "period": "Сентябрь 2023 — н.в.",
-        "points": [
-            "Разработка веб-интерфейсов на React, Next.js и TypeScript.",
-            "Формы, таблицы и отчёты с данными из MS SQL Server.",
-            "Работа с данными и формами: React Query, React Hook Form, Zod.",
-        ],
-    }],
-    "projects": [
-        ("Cargo Zubbar", "Логистическая платформа для управления грузоперевозками. "
-         "React, Next.js, Tailwind CSS. cargo-zubbar.vercel.app"),
-        ("Внутренние веб-сервисы", "Формы, таблицы и отчёты с данными из "
-         "MS SQL Server. React, TypeScript."),
-        ("E-Commerce дашборд", "Адаптивная панель управления товарами и заказами "
-         "с визуализацией данных. Next.js, Tailwind, React Query."),
-    ],
-    "skills": [
-        ("Frontend", "React, Next.js, TypeScript, JavaScript (ES6+), HTML5, CSS3"),
-        ("Стили и анимация", "Tailwind CSS, SCSS, Bootstrap, Framer Motion, GSAP"),
-        ("Данные и формы", "React Query, React Hook Form, Zod"),
-        ("Инструменты", "Vite, Git, Figma, VS Code"),
-        ("Backend и БД", "Node.js (Express), Python (основы), SQL, MS SQL Server, MongoDB"),
-    ],
-    "education": [
-        ("СКФУ, Пятигорск", "Информационные системы и технологии, 2015–2019"),
-    ],
-    "courses": [
-        "Frontend-разработчик PRO — Skillbox",
-        "JavaScript level 1 & 2 (React) — Алиф Академия",
-        "Основы Python — Нетология",
-    ],
-    "languages": "Таджикский — родной · Русский — свободный · Английский — B1",
-}
+SIDE_TEXT = HexColor("#e2e8f0")
+SIDE_MUTED = HexColor("#94a3b8")
 
 
 def register_fonts() -> None:
@@ -82,64 +48,106 @@ def register_fonts() -> None:
     addMapping("Sans", 1, 0, "Sans-Bold")
 
 
-def styles() -> dict:
-    base = dict(fontName="Sans", textColor=TEXT, fontSize=9.5, leading=13.5)
-    return {
-        "name": ParagraphStyle("name", **{**base, "fontName": "Sans-Bold", "fontSize": 22, "leading": 26}),
-        "title": ParagraphStyle("title", **{**base, "textColor": ACCENT, "fontSize": 12, "leading": 16}),
-        "muted": ParagraphStyle("muted", **{**base, "textColor": MUTED}),
-        "h": ParagraphStyle("h", **{**base, "fontName": "Sans-Bold", "textColor": ACCENT,
-                                    "fontSize": 11, "spaceBefore": 10, "spaceAfter": 4}),
-        "body": ParagraphStyle("body", **base),
-        "item": ParagraphStyle("item", **{**base, "spaceAfter": 4}),
-        "bullet": ParagraphStyle("bullet", **{**base, "leftIndent": 10, "bulletIndent": 0}),
-    }
+def style(name: str, **kw) -> ParagraphStyle:
+    base = dict(fontName="Sans", fontSize=9, leading=12.5, textColor=TEXT)
+    return ParagraphStyle(name, **{**base, **kw})
 
 
-def section(title: str, s: dict) -> list:
-    line = Table([[""]], colWidths=[180 * mm], rowHeights=[1])
-    line.setStyle(TableStyle([("LINEABOVE", (0, 0), (-1, -1), 0.6, ACCENT)]))
-    return [Paragraph(title.upper(), s["h"]), line, Spacer(1, 4)]
+S = {
+    "name": style("name", fontName="Sans-Bold", fontSize=19, leading=23, textColor="white"),
+    "title": style("title", fontSize=11, leading=14, textColor=ACCENT_SOFT),
+    "stack": style("stack", fontSize=8.5, textColor=SIDE_MUTED),
+    "side_h": style("side_h", fontName="Sans-Bold", fontSize=9, textColor=ACCENT_SOFT,
+                    spaceBefore=12, spaceAfter=5),
+    "side": style("side", fontSize=8.5, leading=12, textColor=SIDE_TEXT),
+    "side_muted": style("side_muted", fontSize=7.5, leading=10, textColor=SIDE_MUTED),
+    "h": style("h", fontName="Sans-Bold", fontSize=11.5, leading=15, textColor=NAVY,
+               spaceBefore=12, spaceAfter=6),
+    "body": style("body", leading=13.5),
+    "role": style("role", fontName="Sans-Bold", fontSize=10, leading=13),
+    "meta": style("meta", fontSize=8.5, textColor=MUTED, spaceAfter=3),
+    "bullet": style("bullet", leftIndent=9, leading=13, spaceAfter=1.5),
+    "proj": style("proj", leading=13, spaceAfter=7),
+}
 
 
-def header(s: dict) -> list:
-    return [Paragraph(RESUME["name"], s["name"]), Spacer(1, 2),
-            Paragraph(RESUME["title"], s["title"]), Spacer(1, 4),
-            Paragraph(RESUME["contacts"], s["muted"])]
+def heading(text: str, key: str = "h") -> Paragraph:
+    """Заголовок секции с акцентной меткой."""
+    mark = "▍" if key == "h" else ""
+    color = "#3b82f6" if key == "h" else "#93c5fd"
+    return Paragraph(f'<font color="{color}">{mark}</font>{text.upper()}', S[key])
+
+
+def sidebar() -> list:
+    story = [Paragraph(RESUME["name"], S["name"]), Spacer(1, 3),
+             Paragraph(RESUME["title"], S["title"]),
+             Paragraph(RESUME["stack"], S["stack"])]
+
+    story.append(heading("Контакты", "side_h"))
+    for label, value in RESUME["contacts"]:
+        story += [Paragraph(label, S["side_muted"]), Paragraph(value, S["side"]), Spacer(1, 3)]
+
+    story.append(heading("Навыки", "side_h"))
+    for group, items in RESUME["skills"]:
+        story += [Paragraph(group, S["side_muted"]),
+                  Paragraph(" · ".join(items), S["side"]), Spacer(1, 4)]
+
+    story.append(heading("Языки", "side_h"))
+    for lang, level in RESUME["languages"]:
+        story.append(Paragraph(
+            f'{lang} <font color="#94a3b8">— {level}</font>', S["side"]))
+    return story
+
+
+def main_column() -> list:
+    story = [heading("Обо мне"), Paragraph(RESUME["about"], S["body"])]
+
+    story.append(heading("Опыт работы"))
+    for job in RESUME["experience"]:
+        story += [Paragraph(job["role"], S["role"]),
+                  Paragraph(f'{job["place"]} · {job["period"]}', S["meta"])]
+        story += [Paragraph(p, S["bullet"], bulletText="•") for p in job["points"]]
+
+    story.append(heading("Проекты"))
+    for name, stack, desc, link in RESUME["projects"]:
+        tail = f' <font color="#3b82f6">{link}</font>' if link else ""
+        story.append(Paragraph(
+            f'<b>{name}</b> <font color="#64748b" size="8">· {stack}</font><br/>{desc}{tail}',
+            S["proj"]))
+
+    story.append(heading("Образование"))
+    for place, spec, years in RESUME["education"]:
+        story += [Paragraph(place, S["role"]), Paragraph(f"{spec} · {years}", S["meta"])]
+
+    story.append(heading("Курсы"))
+    story += [Paragraph(f'{course} <font color="#64748b">— {school}</font>',
+                        S["bullet"], bulletText="•") for course, school in RESUME["courses"]]
+    return story
+
+
+def draw_background(canvas, _doc) -> None:
+    """Фон сайдбара и тонкая акцентная полоса."""
+    canvas.saveState()
+    canvas.setFillColor(NAVY)
+    canvas.rect(0, 0, SIDEBAR_W, PAGE_H, stroke=0, fill=1)
+    canvas.setFillColor(ACCENT)
+    canvas.rect(SIDEBAR_W, 0, 1.2 * mm, PAGE_H, stroke=0, fill=1)
+    canvas.restoreState()
 
 
 def build() -> None:
     register_fonts()
-    s = styles()
-    story = header(s)
-
-    story += section("Обо мне", s) + [Paragraph(RESUME["about"], s["body"])]
-
-    story += section("Опыт работы", s)
-    for job in RESUME["experience"]:
-        story.append(Paragraph(f"<b>{job['role']}</b> — {job['place']}", s["body"]))
-        story.append(Paragraph(job["period"], s["muted"]))
-        story += [Paragraph(p, s["bullet"], bulletText="•") for p in job["points"]]
-
-    story += section("Проекты", s)
-    story += [Paragraph(f"<b>{name}.</b> {desc}", s["item"]) for name, desc in RESUME["projects"]]
-
-    story += section("Навыки", s)
-    story += [Paragraph(f"<b>{k}:</b> {v}", s["body"]) for k, v in RESUME["skills"]]
-
-    story += section("Образование", s)
-    story += [Paragraph(f"<b>{k}</b> — {v}", s["body"]) for k, v in RESUME["education"]]
-
-    story += section("Курсы и сертификаты", s)
-    story += [Paragraph(c, s["bullet"], bulletText="•") for c in RESUME["courses"]]
-
-    story += section("Языки", s) + [Paragraph(RESUME["languages"], s["body"])]
+    side = Frame(PAD * 0.8, PAD, SIDEBAR_W - PAD * 1.6, PAGE_H - 2 * PAD, id="side",
+                 leftPadding=0, rightPadding=0, topPadding=4, bottomPadding=0)
+    main_x = SIDEBAR_W + 1.2 * mm + PAD
+    main = Frame(main_x, PAD, PAGE_W - main_x - PAD, PAGE_H - 2 * PAD, id="main",
+                 leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    doc = SimpleDocTemplate(str(OUT), pagesize=A4, leftMargin=15 * mm, rightMargin=15 * mm,
-                            topMargin=14 * mm, bottomMargin=14 * mm,
-                            title=f"{RESUME['name']} — Резюме", author=RESUME["name"])
-    doc.build(story)
+    doc = BaseDocTemplate(str(OUT), pagesize=A4, title=f"{RESUME['name']} — Резюме",
+                          author=RESUME["name"])
+    doc.addPageTemplates([PageTemplate(id="cv", frames=[side, main], onPage=draw_background)])
+    doc.build(sidebar() + [FrameBreak()] + main_column())
     print(f"Готово: {OUT}")
 
 
