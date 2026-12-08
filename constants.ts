@@ -56,11 +56,11 @@ export const SKILLS: SkillCategory[] = [
 export const PROJECTS: Project[] = [
 	{
 		id: 1,
-		title: "Cargo Zubbar",
+		title: "Cargo Zudbar",
 		description:
 			"Современная логистическая платформа для управления грузоперевозками. Интуитивный интерфейс и быстрая работа.",
 		tech: ["React", "Next.js", "Tailwind CSS"],
-		link: "http://cargo-zubbar.vercel.app/",
+		link: "https://cargo-zubbar.vercel.app/",
 		image: `${"/truck.webp"}`,
 	},
 	{

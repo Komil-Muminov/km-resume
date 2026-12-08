@@ -28,7 +28,7 @@ RESUME = {
         ],
     }],
     "projects": [
-        ("Cargo Zubbar", "React, Next.js, Tailwind CSS",
+        ("Cargo Zudbar", "React, Next.js, Tailwind CSS",
          "Логистическая платформа для управления грузоперевозками.",
          "cargo-zubbar.vercel.app"),
         ("Госпроекты", "React, TypeScript, MS SQL",
