@@ -60,7 +60,6 @@ export const PROJECTS: Project[] = [
 		description:
 			"Современная логистическая платформа для управления грузоперевозками. Интуитивный интерфейс и быстрая работа.",
 		tech: ["React", "Next.js", "Tailwind CSS"],
-		link: "https://cargo-zubbar.vercel.app/",
 		image: `${"/truck.webp"}`,
 	},
 	{

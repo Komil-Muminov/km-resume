@@ -69,8 +69,9 @@ export const Projects: React.FC = () => {
 									))}
 								</div>
 
-								<div className="flex gap-4">
-									{project.link ? (
+								{/* Ссылка показывается только если она задана */}
+								{project.link && (
+									<div className="flex gap-4">
 										<a
 											href={project.link}
 											target="_blank"
@@ -79,12 +80,8 @@ export const Projects: React.FC = () => {
 										>
 											Посмотреть <ExternalLink size={14} />
 										</a>
-									) : (
-										<span className="flex items-center gap-2 text-sm font-semibold text-slate-500 cursor-not-allowed">
-											В разработке <ExternalLink size={14} />
-										</span>
-									)}
-								</div>
+									</div>
+								)}
 							</div>
 						</motion.div>
 					))}
