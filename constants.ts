@@ -3,13 +3,13 @@ import { NavigationItem, Project, SkillCategory } from "./types";
 export const RESUME_CONTEXT = `
 Имя: Комил Муминов
 Дата рождения: 01 апреля 1997
-Контакты: +992900019116, kmuminov0104@gmail.com
+Контакты: kmuminov0104@gmail.com
 Местоположение: Душанбе
 Желаемая должность: Frontend-разработчик (React)
 
 Обо мне: Frontend-разработчик с опытом более 3 лет. С июля 2023 по ноябрь 2026 работал Frontend-разработчиком в ГУП ЦФИТ: разрабатывал веб-интерфейсы для госпроектов. Стек: React, Next.js, TypeScript, MS SQL Server.
 Образование: СКФУ (Пятигорск), Информационные системы и технологии (2015-2019).
-Языки: Таджикский (родной), Русский (свободный), Английский (элементарный).
+Языки: Таджикский (родной), Русский (свободный), Английский (элементарный, A2).
 
 Навыки Frontend: React, Next.js, TypeScript, JavaScript (ES6+), HTML, CSS (Flexbox, Grid), Tailwind, SCSS, Bootstrap, Framer Motion, GSAP.
 Инструменты сборки: Vite.

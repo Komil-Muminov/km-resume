@@ -54,7 +54,7 @@ export const About: React.FC = () => {
 							<div>
 								<h4 className="text-white font-semibold">Языки</h4>
 								<p className="text-slate-500">
-									Таджикский (Родной), Русский (Свободный), Английский (Элементарный)
+									Таджикский (Родной), Русский (Свободный), Английский (Элементарный, A2)
 								</p>
 							</div>
 							<div>

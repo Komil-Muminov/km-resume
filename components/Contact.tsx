@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Send } from "lucide-react";
+import { Mail, MapPin, Send } from "lucide-react";
 
 export const Contact: React.FC = () => {
 	return (
@@ -27,16 +27,6 @@ export const Contact: React.FC = () => {
 						</p>
 
 						<div className="space-y-6">
-							<div className="flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 transition-colors">
-								<div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary">
-									<Phone size={20} />
-								</div>
-								<div>
-									<p className="text-sm text-slate-400">Телефон</p>
-									<p className="text-white font-medium">+992 90 001 9116</p>
-								</div>
-							</div>
-
 							<div className="flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 transition-colors">
 								<div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary">
 									<Mail size={20} />
