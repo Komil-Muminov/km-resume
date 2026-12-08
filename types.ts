@@ -23,7 +23,22 @@ export enum SenderType {
   AI = 'ai'
 }
 
-export interface NavigationItem {
-  label: string;
-  href: string;
+// Место работы
+export interface Experience {
+  company: string;
+  role: string;
+  period: string;
+  points: string[];
+}
+
+// Язык и уровень владения
+export interface Language {
+  name: string;
+  level: string;
+}
+
+// Курс или сертификат
+export interface Course {
+  title: string;
+  school: string;
 }

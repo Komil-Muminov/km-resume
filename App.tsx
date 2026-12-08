@@ -1,36 +1,20 @@
-import React, { Suspense } from "react";
-import { Navbar } from "./components/Navbar";
-import { Hero } from "./components/Hero";
-import { About } from "./components/About";
-import { Skills } from "./components/Skills";
-import { Projects } from "./components/Projects";
-import { Contact } from "./components/Contact";
+import React from "react";
+import { MotionConfig } from "framer-motion";
+import { BentoGrid } from "./components/BentoGrid";
 import { ChatWidget } from "./components/ChatWidget";
-const App: React.FC = () => {
-	return (
-		<div className="relative min-h-screen w-full overflow-x-hidden bg-dark text-slate-100 selection:bg-primary selection:text-white">
-			<Navbar />
-			<main className="flex flex-col items-center w-full">
-				<Suspense
-					fallback={
-						<div className="h-screen flex items-center justify-center">
-							Loading 3D Assets...
-						</div>
-					}
-				>
-					<Hero />
-				</Suspense>
+import { PROFILE } from "./config/profile";
 
-				<About />
-				<Skills />
-				<Projects />
-				<Contact />
-			</main>
-			<footer className="w-full py-6 text-center text-slate-500 text-sm border-t border-slate-800">
-				<p>© {new Date().getFullYear()} Komil Muminov. All rights reserved.</p>
+const App: React.FC = () => (
+	// reducedMotion="user" — анимации отключаются при системной настройке «меньше движения»
+	<MotionConfig reducedMotion="user">
+		<div className="min-h-screen w-full bg-zinc-950 text-zinc-100 antialiased selection:bg-accent selection:text-white">
+			<BentoGrid />
+			<footer className="mx-auto max-w-6xl px-4 pb-10 text-center text-sm text-zinc-600">
+				© {new Date().getFullYear()} {PROFILE.name}
 			</footer>
 			<ChatWidget />
 		</div>
-	);
-};
+	</MotionConfig>
+);
+
 export default App;

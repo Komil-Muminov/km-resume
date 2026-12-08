@@ -1,4 +1,4 @@
-import { NavigationItem, Project, SkillCategory } from "./types";
+import { Project, SkillCategory } from "./types";
 
 export const RESUME_CONTEXT = `
 Имя: Комил Муминов
@@ -26,13 +26,6 @@ export const RESUME_CONTEXT = `
 - JavaScript level 1 & 2 (React) - Алиф академия
 - Основы Python - Нетология
 `;
-
-export const NAV_ITEMS: NavigationItem[] = [
-	{ label: "Обо мне", href: "#about" },
-	{ label: "Навыки", href: "#skills" },
-	{ label: "Проекты", href: "#projects" },
-	{ label: "Контакты", href: "#contact" },
-];
 
 export const SKILLS: SkillCategory[] = [
 	{
